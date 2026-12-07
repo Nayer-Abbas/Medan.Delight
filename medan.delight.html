@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dimsum Medan – medan.delight</title>
+<style>
+:root{--bg:#f6efdc;--ink:#1d3a22;--green:#1f5a2c;--green2:#174524;--orange:#e2552a;--card:#fffaf0;--muted:#5b6b5d;--line:#e3d8bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10261a;--ink:#f3ead3;--green:#2f7d41;--green2:#0b1c12;--card:#183323;--muted:#a9bfae;--line:#2b4a35}}
+:root[data-theme="dark"]{--bg:#10261a;--ink:#f3ead3;--green:#2f7d41;--green2:#0b1c12;--card:#183323;--muted:#a9bfae;--line:#2b4a35}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS",Verdana,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;margin:0;line-height:1.05}
+header{background:var(--green);color:#fff;text-align:center;padding:36px 20px 56px;border-radius:0 0 50% 50%/0 0 28px 28px}
+.logo{display:inline-block;background:#a9cf8f;color:var(--green2);font-family:Georgia,serif;font-weight:700;border-radius:50%;width:92px;height:92px;line-height:92px;font-size:21px}
+h1{font-size:clamp(46px,13vw,92px);color:#ff7a4a;margin:14px 0 8px;letter-spacing:-1px}
+header p{margin:0 auto;max-width:34ch;opacity:.92}
+.meta{margin-top:14px;font-size:14px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:24px 16px 140px}
+section{margin-top:28px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.sec-h h2{background:var(--orange);color:#fff;padding:8px 18px;border-radius:999px;font-size:21px}
+.sec-h span{background:#f6d9a8;color:#6b3b12;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.item h3{font-size:19px}
+.price{font-weight:800;color:var(--green)}
+.qty{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.qty div{display:flex;align-items:center;gap:12px}
+button{font:inherit;cursor:pointer}
+.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--green);background:transparent;color:var(--green);font-size:20px;font-weight:800}
+.qty button.add{width:auto;padding:0 18px;border-radius:999px;background:var(--green);color:#fff;font-size:15px}
+.qty b{min-width:20px;text-align:center}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.info{background:var(--green);color:#fff;border-radius:20px;padding:18px;display:grid;gap:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--green2);color:#fff;display:flex;justify-content:center;z-index:5}
+.bar button{width:100%;max-width:728px;display:flex;justify-content:space-between;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:16px}
+.bar button:disabled{background:#6d7d70;cursor:not-allowed}
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.sheet{padding:22px;display:grid;gap:12px}
+.sheet h2{font-size:26px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,select,textarea{font:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.total{font-size:20px;font-weight:800;border-top:2px dashed var(--line);padding-top:10px}
+.row{display:flex;gap:10px}
+.row button{flex:1;padding:13px;border-radius:999px;border:0;font-weight:800;font-size:16px}
+.send{background:#25a244;color:#fff;text-align:center;text-decoration:none}
+.row a{flex:2;padding:13px;border-radius:999px;font-weight:800;font-size:16px}
+.cancel{background:var(--line);color:var(--ink)}
+.err{color:#c0301a;font-size:14px;min-height:18px;margin:0}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 120px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">medan.</div>
+  <h1>Dimsum Medan</h1>
+  <p>Dimsum frozen dan matang, 15 pcs per kotak. Pesan online, kami antar.</p>
+  <div class="meta">Instagram @medan.delight · Sudirman, Setiabudi, Cawang · Pondok Aren (Weekend)</div>
+</header>
+<main>
+  <section><div class="sec-h"><h2>Kotakan Frozen</h2><span>15 pcs / kotak</span></div><div class="grid" id="g-frozen"></div></section>
+  <section><div class="sec-h"><h2>Kotakan Mateng</h2><span>15 pcs / kotak</span></div><div class="grid" id="g-mateng"></div></section>
+  <section><div class="sec-h"><h2>Dimsum Mateng, siap santap</h2></div><div class="grid" id="g-mix"></div></section>
+  <section class="info">
+    <b>Pengiriman Weekdays</b><span>Sudirman, Setiabudi, Cawang</span>
+    <b>Pengiriman Weekend</b><span>Pondok Aren</span>
+    <b>Hubungi Niza</b><span>WhatsApp 0852-1315-8484</span>
+  </section>
+</main>
+<footer>© Dimsum Medan · medan.delight</footer>
+
+<div class="bar"><button id="open" disabled><span id="count">Keranjang kosong</span><span id="sum">Rp0</span></button></div>
+
+<dialog id="dlg">
+  <div class="sheet">
+    <h2>Pesanan kamu</h2>
+    <div id="lines"></div>
+    <div class="line total"><span>Total</span><span id="total">Rp0</span></div>
+    <label>Nama<input id="name" autocomplete="name"></label>
+    <label>Nomor WhatsApp<input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label>Area pengiriman
+      <select id="area">
+        <option value="">Pilih area</option>
+        <option>Sudirman (Weekdays)</option>
+        <option>Setiabudi (Weekdays)</option>
+        <option>Cawang (Weekdays)</option>
+        <option>Pondok Aren (Weekend)</option>
+      </select>
+    </label>
+    <label>Alamat lengkap<textarea id="addr" rows="2"></textarea></label>
+    <label>Tanggal kirim<input id="date" type="date"></label>
+    <label>Catatan (opsional)<input id="note"></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row">
+      <button class="cancel" id="close" type="button">Kembali</button>
+      <a class="send" id="send" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const WA="6285213158484";
+const MENU=[
+ {g:"g-frozen",id:"f1",n:"Frozen: Dimsum Ayam",p:85000},
+ {g:"g-frozen",id:"f2",n:"Frozen: Dimsum Ayam Udang",p:85000},
+ {g:"g-frozen",id:"f3",n:"Frozen: Dimsum Rumput Laut",p:87000},
+ {g:"g-mateng",id:"m1",n:"Mateng: Dimsum Ayam",p:87000},
+ {g:"g-mateng",id:"m2",n:"Mateng: Dimsum Ayam Udang",p:87000},
+ {g:"g-mateng",id:"m3",n:"Mateng: Dimsum Rumput Laut",p:90000},
+ {g:"g-mix",id:"x4",n:"Mix 4 Biji (siap santap)",p:23000},
+ {g:"g-mix",id:"x8",n:"Mix 8 Biji (siap santap)",p:45000}
+];
+const cart={};
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+MENU.forEach(m=>{
+  const d=document.createElement("div");d.className="item";
+  d.innerHTML=`<h3>${m.n.replace(/^[^:]+: /,"")}</h3><div class="price">${rp(m.p)}</div><div class="qty" id="q-${m.id}"></div>`;
+  $(m.g).appendChild(d);draw(m);
+});
+function draw(m){
+  const q=cart[m.id]||0,el=$("q-"+m.id);
+  el.innerHTML=q?`<div><button aria-label="Kurangi" data-a="-" data-i="${m.id}">−</button><b>${q}</b><button aria-label="Tambah" data-a="+" data-i="${m.id}">+</button></div>`
+  :`<button class="add" data-a="+" data-i="${m.id}">Tambah</button>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const id=b.dataset.i;cart[id]=Math.max(0,(cart[id]||0)+(b.dataset.a==="+"?1:-1));
+  if(!cart[id])delete cart[id];
+  draw(MENU.find(m=>m.id===id));update();
+});
+function items(){return MENU.filter(m=>cart[m.id]).map(m=>({...m,q:cart[m.id]}))}
+function update(){
+  const it=items(),n=it.reduce((a,b)=>a+b.q,0),t=it.reduce((a,b)=>a+b.q*b.p,0);
+  $("count").textContent=n?`Lihat pesanan (${n} item)`:"Keranjang kosong";
+  $("sum").textContent=rp(t);$("open").disabled=!n;
+  $("lines").innerHTML=it.map(i=>`<div class="line"><span>${i.q} × ${i.n}</span><span>${rp(i.q*i.p)}</span></div>`).join("");
+  $("total").textContent=rp(t);
+  if(!n&&$("dlg").open)$("dlg").close();
+}
+$("open").onclick=()=>{update();$("dlg").showModal()};
+$("close").onclick=()=>$("dlg").close();
+$("date").min=new Date().toISOString().slice(0,10);
+$("send").addEventListener("click",e=>{
+  const v=k=>$(k).value.trim(),it=items();
+  if(!v("name")||!v("phone")||!$("area").value||!v("addr")||!v("date")){
+    e.preventDefault();$("err").textContent="Isi nama, nomor WhatsApp, area, alamat, dan tanggal kirim.";return;
+  }
+  $("err").textContent="";
+  const t=it.reduce((a,b)=>a+b.q*b.p,0);
+  const msg=`Halo Niza, saya mau pesan Dimsum Medan:\n`+it.map(i=>`- ${i.q} × ${i.n} (${rp(i.q*i.p)})`).join("\n")+
+   `\n\nTotal: ${rp(t)}\nNama: ${v("name")}\nWhatsApp: ${v("phone")}\nArea: ${$("area").value}\nAlamat: ${v("addr")}\nTanggal kirim: ${v("date")}`+(v("note")?`\nCatatan: ${v("note")}`:"");
+  $("send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
